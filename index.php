@@ -1,6 +1,7 @@
 <?php
 $titulo = 'Início';
 $pagina = 'index.php';
+require_once __DIR__ . '/includes/autenticacao.php';
 require __DIR__ . '/includes/dados.php';
 require __DIR__ . '/includes/cabecalho.php';
 ?>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/autenticacao.php';
 $pagina = $pagina ?? '';
 $titulo = $titulo ?? 'Smart-Inf';
 $links = [
@@ -30,7 +31,14 @@ $links = [
                 <?php foreach ($links as $arquivo => $texto): ?>
                     <a href="<?= $arquivo ?>" <?= $pagina === $arquivo ? 'class="ativo" aria-current="page"' : '' ?>><?= $texto ?></a>
                 <?php endforeach; ?>
-                <a href="login.php" class="botao botao-pequeno" <?= $pagina === 'login.php' ? 'aria-current="page"' : '' ?>>Entrar</a>
+                <?php if (logado()): ?>
+                    <form action="logout.php" method="post">
+                        <input type="hidden" name="token" value="<?= escapar($_SESSION['token']) ?>">
+                        <button class="botao botao-pequeno botao-secundario" type="submit">Sair</button>
+                    </form>
+                <?php else: ?>
+                    <a href="login.php" class="botao botao-pequeno" <?= $pagina === 'login.php' ? 'aria-current="page"' : '' ?>>Entrar</a>
+                <?php endif; ?>
             </nav>
         </div>
     </header>

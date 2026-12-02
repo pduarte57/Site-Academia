@@ -86,19 +86,19 @@ function exibirMensagem(formulario, texto, tipo) {
     mensagem.hidden = false;
 }
 
-document.querySelectorAll('form[data-previa]').forEach(function (formulario) {
-    formulario.addEventListener('submit', function (evento) {
-        evento.preventDefault();
-        if (formulario.id === 'form-cadastro') {
-            const erro = validarCadastro(formulario);
-            if (erro) {
-                exibirMensagem(formulario, erro.texto, 'erro');
-                erro.campo.focus();
-                return;
-            }
+const formCadastro = document.getElementById('form-cadastro');
+if (formCadastro) {
+    formCadastro.addEventListener('submit', function (evento) {
+        const erro = validarCadastro(formCadastro);
+        if (erro) {
+            evento.preventDefault();
+            exibirMensagem(formCadastro, erro.texto, 'erro');
+            erro.campo.focus();
         }
-        exibirMensagem(formulario, 'Dados válidos. O envio ainda não está disponível.', 'info');
     });
+}
+
+document.querySelectorAll('.formulario').forEach(function (formulario) {
     formulario.addEventListener('input', function () {
         formulario.querySelector('.mensagem').hidden = true;
     });

@@ -70,10 +70,10 @@ function validarCadastro(formulario) {
         return { campo: nome, texto: 'Informe um nome com pelo menos 3 caracteres.' };
     }
     const numeros = tel.value.replace(/\D/g, '');
-    if (numeros.length !== 10 && numeros.length !== 11) {
+    if (!/^[0-9() -]+$/.test(tel.value) || (numeros.length !== 10 && numeros.length !== 11)) {
         return { campo: tel, texto: 'Informe um telefone válido com DDD.' };
     }
-    if (!nascimento.value || nascimento.value > nascimento.max) {
+    if (!nascimento.value || nascimento.value < nascimento.min || nascimento.value > nascimento.max) {
         return { campo: nascimento, texto: 'Informe uma data de nascimento válida.' };
     }
     return null;

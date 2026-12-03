@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erro = 'Informe um valor válido.';
     } elseif (!ctype_digit($duracao) || (int) $duracao < 1 || (int) $duracao > 120) {
         $erro = 'Informe a duração em meses (de 1 a 120).';
-    } elseif (!preg_match('/^.{1,200}$/u', $descricao) || !$linhas || strlen($beneficios) > 2000) {
+    } elseif (!preg_match('/^.{1,200}$/u', $descricao) || !$linhas || !preg_match('/^[\s\S]{1,500}$/u', $beneficios)) {
         $erro = 'Preencha a descrição e os benefícios do plano.';
     } else {
         try {

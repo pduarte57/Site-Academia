@@ -535,3 +535,40 @@ textarea {
         width: 100%;
     }
 }
+
+/* Pesquisa e ações dos alunos */
+.filtros {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 220px) auto;
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 20px;
+}
+.acoes-tabela {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+}
+.acoes-tabela .botao {
+    min-height: 34px;
+    padding: 5px 12px;
+    font-size: .85rem;
+}
+.botao-excluir {
+    background: #47272a;
+    border-color: #9b5156;
+    color: #fecaca;
+}
+.botao-excluir:hover {
+    background: #713539;
+    border-color: #e0888e;
+    color: #fff;
+}
+.tabela-card td {
+    overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+    .filtros {
+        grid-template-columns: 1fr;
+    }
+}

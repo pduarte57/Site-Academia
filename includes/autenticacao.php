@@ -10,6 +10,7 @@ function exigirLogin() {
     if (!logado()) {
         $pagina = basename($_SERVER['SCRIPT_NAME']);
         $plano = filter_input(INPUT_GET, 'plano', FILTER_VALIDATE_INT);
+        $_SESSION['destino'] = 'listar.php';
         if (in_array($pagina, ['cadastro.php', 'listar.php', 'cadastro-plano.php'], true)) {
             $_SESSION['destino'] = $pagina;
             if ($pagina === 'cadastro.php' && $plano > 0) {
